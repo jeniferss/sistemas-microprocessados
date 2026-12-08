@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Boia conectada | Painel de monitoramento</title>
+    <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="stylesheet" href="monitoring.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="eyebrow">Sistemas microprocessados · UFABC</div>
+        <h1>Boia conectada</h1>
+        <p>Painel de supervisão · MQTT / ESP32 WROOM-32</p>
+      </div>
+      <div class="header-id">sm/g01/boia01/#</div>
+    </header>
+    <main class="wrap offline-data" id="main">
+      <section class="card" aria-label="Conexão MQTT">
+        <h2>Conexão com a VPS</h2>
+        <div class="connection-status">
+          <span id="brokerBadge" class="pill" role="status">Desconectado</span>
+        </div>
+        <form id="connectionForm">
+          <div class="connection">
+            <div class="field">
+              <label for="proto">Protocolo</label
+              ><select id="proto">
+                <option value="ws">WS</option>
+                <option value="wss">WSS</option>
+              </select>
+            </div>
+            <div class="field host">
+              <label for="host">Host do broker</label
+              ><input
+                id="host"
+                type="text"
+                value="152.67.51.130"
+                required
+                placeholder="IP ou domínio da VPS"
+                autocomplete="off"
+              />
+            </div>
+            <div class="field">
+              <label for="port">Porta</label
+              ><input id="port" type="number" min="1" max="65535" required value="80" />
+            </div>
+            <div class="field">
+              <label for="user">Usuário MQTT</label
+              ><input
+                id="user"
+                type="text"
+                value="painel"
+                required
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="Ex.: painel"
+              />
+            </div>
+            <div class="field password">
+              <label for="password">Senha MQTT</label>
+              <div class="password-wrap">
+                <input
+                  id="password"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Senha MQTT"
+                /><button
+                  type="button"
+                  id="togglePassword"
+                  aria-label="Mostrar senha"
+                  aria-pressed="false"
+                  title="Mostrar senha"
+                >
+                  Mostrar
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="primary" id="connect" type="submit" disabled>Conectar</button
+            ><button class="secondary" id="disconnect" type="button" disabled>Desconectar</button>
+          </div>
+          <p class="connection-error" id="connectionError" role="alert"></p>
+        </form>
+      </section>
+      <div class="sectionhead">
+        <h2>Estado da boia</h2>
+        <span id="freshness" class="muted">Aguardando heartbeat</span>
+      </div>
+      <section class="summary" aria-label="Indicadores de estado">
+        <div class="card kpi" id="deviceCard" data-tone="neutral">
+          <div class="label">ESP32 / presença</div>
+          <div class="value" id="device">—</div>
+          <div class="sub" id="deviceSub">Aguardando status</div>
+        </div>
+        <div class="card kpi" id="stateCard" data-tone="neutral">
+          <div class="label">Estado operacional</div>
+          <div class="value" id="state">—</div>
+          <div class="sub" id="stateSub">Aguardando dados</div>
+        </div>
+        <div class="card kpi" id="alarmCard" data-tone="neutral">
+          <div class="label">Alarme</div>
+          <div class="value" id="alarm">—</div>
+          <div class="sub" id="alarmSub">Aguardando dados</div>
+        </div>
+        <div class="card kpi" id="sensorCard" data-tone="neutral">
+          <div class="label">MPU-6050</div>
+          <div class="value" id="sensor">—</div>
+          <div class="sub" id="sensorSub">Aguardando dados</div>
+        </div>
+      </section>
+      <section class="card threshold-card" aria-label="Configuração dos limiares">
+        <h2>Limiares de alarme</h2>
+        <form id="thresholdForm" class="threshold-form">
+          <div class="threshold-fields">
+            <div>
+              <label for="thresholdA">Aceleração RMS (g)</label>
+              <input
+                id="thresholdA"
+                type="number"
+                min="0.03"
+                max="1"
+                step="0.01"
+                value="0.15"
+                required
+              />
+            </div>
+            <div>
+              <label for="thresholdW">Velocidade angular RMS (°/s)</label>
+              <input
+                id="thresholdW"
+                type="number"
+                min="5"
+                max="300"
+                step="0.5"
+                value="30"
+                required
+              />
+            </div>
+          </div>
+          <button class="secondary" id="applyThresholds" type="submit" disabled>
+            Aplicar limiares
+          </button>
+        </form>
+        <p class="muted threshold-status" id="thresholdStatus">
+          Conecte-se e deixe a boia desarmada para alterar os limiares.
+        </p>
+      </section>
+      <div class="sectionhead">
+        <h2>Diagnóstico e telemetria</h2>
+        <span class="muted">Campos enviados pelo firmware</span>
+      </div>
+      <section class="details">
+        <div class="card">
+          <h2>Operação e comunicação</h2>
+          <dl class="stats">
+            <div class="stat">
+              <dt>Eventos detectados</dt>
+              <dd id="eventCount">—</dd>
+            </div>
+            <div class="stat">
+              <dt>Lacunas de aquisição</dt>
+              <dd id="gapCount">—</dd>
+            </div>
+            <div class="stat">
+              <dt>Tempo ligado (uptime)</dt>
+              <dd id="uptime">—</dd>
+            </div>
+            <div class="stat">
+              <dt>Sequência do heartbeat</dt>
+              <dd id="seq">—</dd>
+            </div>
+            <div class="stat">
+              <dt>Central de parede</dt>
+              <dd id="central">—</dd>
+            </div>
+            <div class="stat">
+              <dt>Idade do último batimento</dt>
+              <dd id="centralAge">—</dd>
+            </div>
+            <div class="stat">
+              <dt>Boot ID</dt>
+              <dd class="small" id="boot">—</dd>
+            </div>
+            <div class="stat">
+              <dt>Falha reportada</dt>
+              <dd class="small" id="fault">—</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="card">
+          <h2>Último JSON recebido</h2>
+          <p class="muted technical" id="telemetryAge">Aguardando telemetria de evento</p>
+          <pre class="raw" id="raw">Aguardando mensagens do ESP32...</pre>
+        </div>
+      </section>
+      <div class="sectionhead">
+        <h2>Mensagens MQTT</h2>
+        <span class="muted">Até 100 mensagens recentes</span>
+      </div>
+      <section class="card">
+        <div class="logtop">
+          <span class="muted">Registro de conexão e mensagens recebidas (inclusive retidas)</span
+          ><button class="secondary" id="clearLog" type="button">Limpar</button>
+        </div>
+        <div class="log" id="log" role="log" aria-live="off"></div>
+      </section>
+      <footer>
+        Protótipo acadêmico para monitoramento de perturbações mecânicas. Não é um equipamento de
+        segurança certificado e não substitui a central de parede.
+      </footer>
+    </main>
+    <script src="mqtt.min.js"></script>
+    <script src="../shared/mqtt-loader.js"></script>
+    <script src="monitoring-dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "*.py": "uv run --locked --project services/notifier ruff format",
+  "*.html": [
+    "prettier --write",
+    "html-validate"
+  ],
+  "*.css": "prettier --write",
+  "*.{cpp,h,ino}": [
+    "node scripts/cpp-format.mjs",
+    "node scripts/cpp-format.mjs --check"
+  ]
+}

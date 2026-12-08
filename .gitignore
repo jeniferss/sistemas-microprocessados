@@ -1,0 +1,7 @@
+config.h
+node_modules/
+npm-debug.log*
+
+.env
+.venv/
+__pycache__/

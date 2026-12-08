@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Boia conectada | Central de parede</title>
+    <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="stylesheet" href="wall-station.css" />
+  </head>
+  <body>
+    <main>
+      <section id="hero" class="hero" aria-live="polite">
+        <p id="heroLabel">CENTRAL DESATIVADA</p>
+        <h2 id="heroTitle">AGUARDANDO</h2>
+      </section>
+      <section class="card connection-card">
+        <h2>Conexão MQTT</h2>
+        <div class="fields">
+          <div>
+            <label for="proto">Protocolo</label
+            ><select id="proto">
+              <option value="ws">WS</option>
+              <option value="wss">WSS</option>
+            </select>
+          </div>
+          <div>
+            <label for="host">Broker / host</label
+            ><input
+              id="host"
+              type="text"
+              value="152.67.51.130"
+              placeholder="IP ou domínio"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+          </div>
+          <div>
+            <label for="port">Porta</label
+            ><input id="port" type="number" min="1" max="65535" value="80" />
+          </div>
+          <div class="credentials">
+            <div>
+              <label for="user">Usuário MQTT</label
+              ><input
+                id="user"
+                type="text"
+                value="central"
+                autocapitalize="none"
+                autocomplete="username"
+              />
+            </div>
+            <div>
+              <label for="password">Senha MQTT</label
+              ><input id="password" type="password" autocomplete="current-password" />
+            </div>
+          </div>
+          <div class="route-fields">
+            <div>
+              <label for="prefix">Prefixo MQTT</label
+              ><input id="prefix" type="text" value="sm/g01/boia01" spellcheck="false" />
+            </div>
+            <div>
+              <label for="path">Caminho WebSocket</label
+              ><input id="path" type="text" value="/mqtt" spellcheck="false" />
+            </div>
+          </div>
+        </div>
+        <div class="buttons">
+          <button type="button" class="primary" id="activate">Ativar central</button
+          ><button type="button" id="disconnect" disabled>Desconectar</button
+          ><button type="button" id="audio">Liberar áudio</button>
+        </div>
+        <p class="connection-error" id="connectionError" role="alert"></p>
+      </section>
+      <section class="card commands-card">
+        <h2>Comandos da boia</h2>
+        <div class="controls">
+          <button type="button" data-cmd="ARM" class="primary" disabled>Armar</button
+          ><button type="button" data-cmd="DISARM" disabled>Desarmar</button
+          ><button type="button" data-cmd="ACK" class="ack" disabled>Reconhecer alarme</button
+          ><button type="button" data-cmd="TEST" disabled>Testar boia (LED)</button>
+        </div>
+      </section>
+      <p class="foot">
+        Protótipo acadêmico; não é equipamento de segurança. Não use como único sistema de proteção.
+      </p>
+    </main>
+    <script src="mqtt.min.js"></script>
+    <script src="../shared/mqtt-loader.js"></script>
+    <script src="wall-station.js"></script>
+  </body>
+</html>

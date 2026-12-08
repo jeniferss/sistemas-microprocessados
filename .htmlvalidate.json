@@ -1,0 +1,11 @@
+{
+  "$schema": "https://html-validate.org/schemas/config.json",
+  "root": true,
+  "extends": [
+    "html-validate:recommended",
+    "html-validate:prettier"
+  ],
+  "rules": {
+    "require-sri": "off"
+  }
+}

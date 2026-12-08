@@ -1,0 +1,20 @@
+{
+  "name": "sistemas-microprocessados",
+  "private": true,
+  "scripts": {
+    "prepare": "husky",
+    "format:html": "prettier --write \"**/*.{html,css}\"",
+    "lint:html": "html-validate \"**/*.html\"",
+    "format:cpp": "node scripts/cpp-format.mjs",
+    "lint:cpp": "node scripts/cpp-format.mjs --check",
+    "format": "npm run format:html && npm run format:cpp",
+    "lint": "npm run lint:html && npm run lint:cpp"
+  },
+  "devDependencies": {
+    "@cpp-linter/clang-format": "23.1.6",
+    "html-validate": "10.17.1",
+    "husky": "9.1.7",
+    "lint-staged": "16.2.7",
+    "prettier": "3.10.1"
+  }
+}

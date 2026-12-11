@@ -31,7 +31,7 @@ Projeto acadêmico de Sistemas Microprocessados (UFABC), adaptado da proposta B�
 O objetivo é detectar movimentos acima dos limites definidos para a bóia e informar a ocorrência a diferentes consumidores, sem depender de uma conexão à internet para executar a lógica de detecção.
 
 <!-- Substitua o caminho abaixo pela foto real da montagem e remova este comentário. -->
-![Foto da montagem do hardware — inserir imagem do ESP32, MPU, LED e botão](docs/images/hardware.jpg)
+![Foto da montagem do hardware — inserir imagem do ESP32, MPU, LED e botão](docs/images/hardware.jpeg)
 
 *Figura 1 — Espaço reservado para a fotografia da montagem física.*
 
